@@ -1,0 +1,374 @@
+<title>Ek chhota sa surprise</title>
+<meta name="claude:search" content="A cute Hinglish birthday surprise website for a best friend. It opens with a long heartfelt wish, then asks three playful questions, and each answer opens a new emotional page. Ends with a birthday finale and confetti. Also known as a birthday wish mini site or friendship surprise page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: one full-screen page at a time, a single centered column, big rounded display type, progress line on top */
+:root {
+  --bg: #fff3f6;
+  --bg2: #ffdfe9;
+  --ink: #3a1b38;
+  --muted: #7b5879;
+  --accent: #e0457b;
+  --accent-ink: #ffffff;
+  --lilac: #8e6fe0;
+  --panel: rgba(255, 255, 255, 0.72);
+  --line: #f1bfd1;
+  --heart: #f58bb0;
+  --f-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-hand: "Caveat", "Segoe Script", cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f0f23;
+    --bg2: #331a3b;
+    --ink: #fbe8f0;
+    --muted: #d2afcd;
+    --accent: #ff7fab;
+    --accent-ink: #2a0f26;
+    --lilac: #b79cff;
+    --panel: rgba(255, 255, 255, 0.07);
+    --line: #5b3563;
+    --heart: #ff7fab;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1f0f23;
+  --bg2: #331a3b;
+  --ink: #fbe8f0;
+  --muted: #d2afcd;
+  --accent: #ff7fab;
+  --accent-ink: #2a0f26;
+  --lilac: #b79cff;
+  --panel: rgba(255, 255, 255, 0.07);
+  --line: #5b3563;
+  --heart: #ff7fab;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: linear-gradient(170deg, var(--bg) 0%, var(--bg2) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.progress {
+  position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px);
+  height: 4px; background: var(--line); z-index: 5;
+}
+.progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .5s ease; }
+
+.hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.hearts svg { position: absolute; bottom: -40px; fill: var(--heart); opacity: .35; animation: floatUp linear infinite; }
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(-8deg); }
+  to { transform: translateY(-115vh) rotate(10deg); }
+}
+
+.stage {
+  position: relative; z-index: 1;
+  max-width: 36rem; margin: 0 auto;
+  padding-block: 3.5rem 3rem;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.page { min-width: 0; animation: rise .6s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.eyebrow {
+  font-family: var(--f-display); font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; font-size: .8rem; color: var(--accent); margin: 0 0 .5rem;
+}
+h1, h2 {
+  font-family: var(--f-display); font-weight: 800; line-height: 1.1;
+  text-wrap: balance; margin: 0 0 1.25rem; outline: none;
+}
+h1 { font-size: clamp(2.8rem, 13vw, 4.4rem); }
+h2 { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+h1 em, h2 em { font-style: normal; color: var(--accent); }
+p { margin: 0 0 1.1rem; max-width: 65ch; }
+.lead { font-size: 1.2rem; color: var(--muted); }
+.sign { font-family: var(--f-hand); font-size: 2rem; color: var(--accent); margin: 1.5rem 0 0; line-height: 1.2; }
+
+.letter {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 1.25rem; padding: 1.4rem 1.25rem; margin-bottom: 1.6rem;
+  backdrop-filter: blur(6px);
+}
+.letter p:last-child { margin-bottom: 0; }
+
+.btn {
+  font: inherit; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem;
+  background: var(--accent); color: var(--accent-ink);
+  border: 0; border-radius: 999px; padding: .75rem 1.6rem; cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+  box-shadow: 0 6px 18px -8px var(--accent);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); }
+.btn.alt { background: transparent; color: var(--ink); border: 2px solid var(--accent); box-shadow: none; }
+.btn:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; }
+
+.choices { display: flex; flex-wrap: wrap; gap: .9rem; min-height: 9rem; align-items: flex-start; margin-top: 1.4rem; }
+.dodge { transition: transform .25s ease; }
+.hint { color: var(--muted); font-size: .95rem; min-height: 1.6em; margin-top: .5rem; }
+
+.qnum { font-family: var(--f-display); color: var(--lilac); font-weight: 700; margin-bottom: .25rem; }
+.react {
+  font-family: var(--f-hand); font-size: 1.9rem; line-height: 1.25; color: var(--accent); margin: 0 0 1.2rem;
+}
+canvas.confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .page, .hearts svg { animation: none; }
+  .btn, .dodge, .progress i { transition: none; }
+}
+</style>
+
+<div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<main class="stage" id="stage">
+
+  <!-- 0 cover -->
+  <section class="page">
+    <p class="eyebrow">16 December</p>
+    <h1 tabindex="-1">Happy Birthday, <em>Anu</em></h1>
+    <p class="lead">Ye chhoti si website sirf tumhare liye bani hai, Anu. Tumne hamesha mujhe itne pyare surprise diye hain, aaj meri baari hai.</p>
+    <p>Aaram se, poora padhna. Aur bina skip kiye, please.</p>
+    <button class="btn" data-next>Shuru karo</button>
+  </section>
+
+  <!-- 1 wish -->
+  <section class="page" hidden>
+    <p class="eyebrow">Sabse pehle</p>
+    <h2 tabindex="-1">Ek baat jo mujhe <em>bahut pehle</em> bolni thi</h2>
+    <div class="letter">
+      <p>Har saal jab mera din aata hai, tum itne lambe, itne pyare paragraphs likh kar mujhe wish karti ho ki main unhe baar baar padhta hu. Tum kabhi sirf "Happy Birthday" likh kar nahi chhodti. Tum poora dil likh deti ho. Isliye is baar maine socha ki main bhi kuch aisa karu jo tumhe yaad rahe, sirf ek message nahi.</p>
+      <p>Tum jaisi dost milna aasan nahi hota. Duniya mein bahut log milte hain, bahut log baat bhi karte hain, lekin bahut kam log hote hain jinke saath hum bina soche, bina darre, bilkul jaise hain waise reh sakte hain. Tumhare saath main wahi hota hu. Na koi dikhawa, na koi dar ki tum kya sochogi.</p>
+      <p>Aur sach bolu toh, tumhe pata bhi nahi hoga ki tumne mere kitne mushkil dino ko bas ek call se, ek message se, ya sirf "main hu na" bol kar halka kar diya hai.</p>
+    </div>
+    <button class="btn" data-next>Aage padho</button>
+  </section>
+
+  <!-- 2 wish -->
+  <section class="page" hidden>
+    <p class="eyebrow">Tum kya ho</p>
+    <h2 tabindex="-1">Tum mere liye <em>kitni special</em> ho</h2>
+    <div class="letter">
+      <p>Tum wo insaan ho jiske saath hasna bhi special lagta hai aur rona bhi. Tum meri har chhoti khushi mein itni khush hoti ho jaise wo tumhari apni ho. Aur meri har pareshani ko itne dhyan se sunti ho jaise tumhare paas aur koi kaam hi nahi hai.</p>
+      <p>Tumhari ek baat mujhe sabse zyada pasand hai. Tum mere liye kabhi "time nahi hai" nahi bolti. Chahe tum khud kitni busy ho, chahe tumhara din kitna bhi kharab gaya ho, mere liye tumhare paas hamesha ek jagah rehti hai. Ye cheez aajkal bahut kam logon mein milti hai.</p>
+      <p>Mere liye tum sirf dost nahi ho. Tum meri comfort ho, meri hasi ho, meri wo ek insaan ho jise main kuch bhi bata sakta hu. Is duniya mein agar mujhe ek cheez par poora bharosa hai, toh wo ye hai ki tum mere saath khadi rahogi.</p>
+      <p>Aaj tumhara din hai, toh aaj bas ek hi kaam hai. Tumhe ye yaad dilana ki tum kitni kaabil-e-tareef, kitni pyari aur kitni zaroori ho.</p>
+    </div>
+    <button class="btn" data-next>Ab thode questions</button>
+  </section>
+
+  <!-- 3 question 1 -->
+  <section class="page" hidden>
+    <p class="qnum">Sawal 1 / 3</p>
+    <h2 tabindex="-1">Kya tum meri <em>forever friend</em> ban kar rehna chahti ho?</h2>
+    <p class="lead">Dil se jawab dena. Koi galat answer nahi hai (waise ek hai).</p>
+    <div class="choices">
+      <button class="btn" data-next data-react="Pata tha mujhe. Tumse yehi sunna tha.">Haan, forever</button>
+      <button class="btn alt" data-next data-react="Obviously! Ab toh peecha chhodne ka sawal hi nahi.">Obviously haan</button>
+    </div>
+  </section>
+
+  <!-- 4 emotional 1 -->
+  <section class="page" hidden>
+    <p class="react"></p>
+    <h2 tabindex="-1">Forever matlab <em>forever</em></h2>
+    <div class="letter">
+      <p>Jab tum haan bolti ho na, mujhe laga jaise koi bahut bhaari cheez dil se utar gayi. Kyunki main jaanta hu ki log time ke saath badal jaate hain, door ho jaate hain, busy ho jaate hain. Lekin tum un logon mein se ho jinse mujhe kabhi door hone ka dar nahi lagta.</p>
+      <p>Chahe hum kitne bade ho jaye, chahe hamari life kahin bhi le jaye, naye shehar, naye log, nayi zimmedariyan, mujhe yakeen hai ki hamari dosti waisi hi rahegi. Tumhari aur meri baatein, hamare inside jokes, hamari ajeeb si pagalpanti, sab kuch.</p>
+      <p>Mujhe bas itna chahiye ki jab main sau saal ka ho jau, tab bhi tum mujhe tang karne ke liye call karo.</p>
+    </div>
+    <button class="btn" data-next>Agla sawal</button>
+  </section>
+
+  <!-- 5 question 2 -->
+  <section class="page" hidden>
+    <p class="qnum">Sawal 2 / 3</p>
+    <h2 tabindex="-1">Kya tum mujhe <em>like</em> karti ho?</h2>
+    <p class="lead">Dost ki tarah, ek insaan ki tarah, jaise bhi.</p>
+    <div class="choices">
+      <button class="btn" data-next data-react="Mujhe bhi tum bahut pasand ho. Bahut zyada.">Haan, bahut</button>
+      <button class="btn alt" data-next data-react="Thoda sa? Theek hai, main tumhe poora like karwa ke rahunga.">Bas thoda sa</button>
+    </div>
+  </section>
+
+  <!-- 6 emotional 2 -->
+  <section class="page" hidden>
+    <p class="react"></p>
+    <h2 tabindex="-1">Tum jaisi ho, <em>waisi hi</em> mujhe pasand ho</h2>
+    <div class="letter">
+      <p>Mujhe tumhari wo sab baatein pasand hain jo shayad tumhe khud ko pasand nahi aati. Tumhari ghabrahat, tumhari overthinking, tumhara kabhi kabhi bina wajah naraaz ho jana, aur phir do minute mein hans dena.</p>
+      <p>Tum perfect banne ki koshish mat karna. Mujhe perfect dost nahi chahiye. Mujhe tum chahiye, apni saari kamiyon aur apni saari khoobiyon ke saath. Kyunki wahi tum ho, aur wahi tum mujhe sabse pyari lagti ho.</p>
+      <p>Agar kabhi tumhe lage ki tum kisi ke liye kaafi nahi ho, toh ye page yaad karna. Mere liye tum hamesha kaafi ho, aur usse bhi zyada.</p>
+    </div>
+    <button class="btn" data-next>Last sawal</button>
+  </section>
+
+  <!-- 7 question 3 -->
+  <section class="page" hidden>
+    <p class="qnum">Sawal 3 / 3</p>
+    <h2 tabindex="-1">Kya tum mujhe <em>hate</em> karti ho?</h2>
+    <p class="lead">Sach sach batana. Main bura nahi maanunga. (Maanunga.)</p>
+    <div class="choices" id="hateChoices">
+      <button class="btn dodge" id="dodgeBtn" type="button">Haan</button>
+      <button class="btn alt" data-next data-react="Mujhe pata tha. Ab ek last page dekho.">Nahi, kabhi nahi</button>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </section>
+
+  <!-- 8 emotional 3 -->
+  <section class="page" hidden>
+    <p class="react"></p>
+    <h2 tabindex="-1">Hum kabhi <em>door</em> nahi honge</h2>
+    <div class="letter">
+      <p>Chahe hum kabhi ladein, chahe kabhi kuch din baat na ho, chahe kabhi ek doosre par gussa aaye, ye mujhe pata hai ki hum wapas aayenge. Kyunki hamari dosti jhagdon se badi hai. Hamari dosti un sab chhoti baaton se badi hai jo kabhi kabhi humein pareshan karti hain.</p>
+      <p>Tumne mujhe sikhaya hai ki dost wo nahi jo hamesha sahi bole, dost wo hai jo galat hone par bhi tumhara haath na chhode. Tumne wo kiya hai, baar baar.</p>
+      <p>Isliye aaj main tumse sirf ek cheez maangta hu. Is saal apna khayal rakhna, khush rehna, aur mujhe apni har baat batana. Baaki sab main sambhal lunga.</p>
+    </div>
+    <button class="btn" data-next>Ab surprise ka end</button>
+  </section>
+
+  <!-- 9 finale -->
+  <section class="page" hidden>
+    <p class="eyebrow">16 December</p>
+    <h1 tabindex="-1">Happy Birthday, <em>meri best friend Anu</em></h1>
+    <div class="letter">
+      <p>Tum mere liye ek bahut badi wajah ho jiski wajah se meri life thodi aur achhi hai. Aaj ka din tumhara hai. Khoob hasna, khoob khana, khoob masti karna. Aur ek second ke liye bhi mat sochna ki tum kisi ke liye kam ho.</p>
+      <p>Tumhari saari wishes poori hon, tumhare saare sapne sach hon, aur tumhari muskaan kabhi kam na ho.</p>
+      <p>Mujhe bas ye batao ki surprise kaisa laga. Aur haan, party meri taraf se.</p>
+    </div>
+    <p class="sign">Hamesha tumhara, Nikhil</p>
+  </section>
+
+</main>
+
+<canvas class="confetti" id="confetti" aria-hidden="true" hidden></canvas>
+
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var bar = document.getElementById("bar");
+  var cur = 0;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function go(i) {
+    if (i < 0 || i >= pages.length) return;
+    pages[cur].hidden = true;
+    cur = i;
+    pages[cur].hidden = false;
+    window.scrollTo(0, 0);
+    bar.style.width = (cur / (pages.length - 1) * 100) + "%";
+    var h = pages[cur].querySelector("h1, h2");
+    if (h && h.focus) { try { h.focus({ preventScroll: true }); } catch (e) {} }
+    if (cur === pages.length - 1) confetti();
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-next]");
+    if (!btn) return;
+    var nxt = pages[cur + 1];
+    if (btn.dataset.react && nxt) {
+      var r = nxt.querySelector(".react");
+      if (r) r.textContent = btn.dataset.react;
+    }
+    go(cur + 1);
+  });
+
+  /* The "Haan" button on the hate question runs away three times, then gives in. */
+  var dodge = document.getElementById("dodgeBtn");
+  var hint = document.getElementById("hint");
+  var tries = 0;
+  var lines = [
+    "Arre, button bhaag gaya. Dobara try karo.",
+    "Phir bhaag gaya. Shayad ye button tumse sahmat nahi hai.",
+    "Theek hai, ab maine isse pakad ke samjha diya hai."
+  ];
+  dodge.addEventListener("click", function () {
+    if (tries < 3) {
+      var x = Math.round((Math.random() * 2 - 1) * 70);
+      var y = Math.round((Math.random() * 2 - 1) * 40);
+      dodge.style.transform = "translate(" + x + "px," + y + "px)";
+      hint.textContent = lines[tries];
+      tries++;
+      if (tries === 3) {
+        dodge.textContent = "Nahi";
+        dodge.style.transform = "none";
+        dodge.setAttribute("data-next", "");
+        dodge.dataset.react = "Dekha? Button bhi jaanta hai ki tum mujhe hate nahi karti.";
+      }
+    }
+  });
+
+  /* Floating hearts */
+  var layer = document.getElementById("hearts");
+  if (!reduce) {
+    var NS = "http://www.w3.org/2000/svg";
+    for (var i = 0; i < 12; i++) {
+      var s = document.createElementNS(NS, "svg");
+      var size = 14 + Math.random() * 22;
+      s.setAttribute("viewBox", "0 0 24 24");
+      s.setAttribute("width", size);
+      s.setAttribute("height", size);
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.animationDuration = (14 + Math.random() * 16) + "s";
+      s.style.animationDelay = (-Math.random() * 20) + "s";
+      var p = document.createElementNS(NS, "path");
+      p.setAttribute("d", "M12 21s-7.5-4.6-9.6-9.1C.9 8.7 2.6 5 6 5c2 0 3.4 1 4.2 2.4h3.6C14.6 6 16 5 18 5c3.4 0 5.1 3.7 3.6 6.9C19.5 16.4 12 21 12 21z");
+      s.appendChild(p);
+      layer.appendChild(s);
+    }
+  }
+
+  /* Confetti on the last page */
+  function confetti() {
+    if (reduce) return;
+    var cv = document.getElementById("confetti");
+    cv.hidden = false;
+    var ctx = cv.getContext("2d");
+    var W = cv.width = window.innerWidth;
+    var H = cv.height = window.innerHeight;
+    var colors = ["#e0457b", "#ff7fab", "#8e6fe0", "#ffc94d", "#5fd0b8"];
+    var bits = [];
+    for (var n = 0; n < 130; n++) {
+      bits.push({
+        x: Math.random() * W, y: -Math.random() * H,
+        w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+        vx: (Math.random() - 0.5) * 2, vy: 2 + Math.random() * 3.5,
+        r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3,
+        c: colors[n % colors.length]
+      });
+    }
+    var start = performance.now();
+    function tick(t) {
+      ctx.clearRect(0, 0, W, H);
+      bits.forEach(function (b) {
+        b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.r);
+        ctx.fillStyle = b.c;
+        ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
+        ctx.restore();
+      });
+      if (t - start < 5000) requestAnimationFrame(tick);
+      else cv.hidden = true;
+    }
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
